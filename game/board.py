@@ -11,6 +11,10 @@ class Board:
 
         self.reset_board()
 
+    @property
+    def pairs(self):
+        return self._pairs
+
     def generate_cards(self):
         self._cards = []
 
