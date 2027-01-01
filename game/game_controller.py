@@ -11,6 +11,8 @@ class GameController:
 
         self._score_manager = ScoreManager()
 
+        self._last_result = None
+
         if score_repository is None:
             self._score_repository = ScoreRepository()
         else:
@@ -25,6 +27,7 @@ class GameController:
 
         self._current_game = Game(player_name, difficulty)
         self._result_saved = False
+        self._last_result = None
 
         return self._current_game
 
@@ -68,9 +71,16 @@ class GameController:
         self._score_repository.save_score(score_data)
 
         self._result_saved = True
+        self._last_result = score_data
 
         return score_data
 
+    
+    def get_last_result(self):
+
+        return self._last_result
+    
+    
     def get_leaderboard(self, difficulty):
 
         return self._leaderboard.get_scores_by_difficulty(difficulty)
